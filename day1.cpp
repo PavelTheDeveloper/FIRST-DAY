@@ -18,6 +18,8 @@ int main()
 {
     auto b = nullptr;
     constexpr int a = square(5);
+    constexpr int v = square(6);
+
 
     Points arr;
     arr.push_back({1, 2});
