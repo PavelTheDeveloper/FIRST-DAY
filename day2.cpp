@@ -50,5 +50,7 @@ int main()
     int b = square(3);
     auto sortirovshik{[](std::vector<int> &ARR)
                       { std::sort(ARR.begin(), ARR.end()); }};
+    arr.push_back(2);
+    sortirovshik(arr);
     return 0;
 }
