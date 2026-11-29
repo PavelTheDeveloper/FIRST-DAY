@@ -48,7 +48,7 @@ int main()
     auto square{[](const int &a)
                 { return a * a; }};
     int b = square(3);
-    auto sortirovshik{[](const std::vector<int> &ARR)
-                      { return std::sort(ARR.begin(), ARR.end()); }};
+    auto sortirovshik{[](std::vector<int> &ARR)
+                      { std::sort(ARR.begin(), ARR.end()); }};
     return 0;
 }
