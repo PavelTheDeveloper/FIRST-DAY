@@ -14,7 +14,7 @@ public:
     {
         std::cout << "animal deleted" << std::endl;
     }
-    virtual std::string getNmae() const { return name; }
+    virtual std::string getNmae() const = 0;
     virtual void speak() const = 0;
     virtual void move() const = 0;
 };
@@ -22,11 +22,11 @@ class Dog : public Animal
 {
 private:
 public:
+    Dog(std::string some_name ) : Animal(std::move(some_name)){}
     Dog(const Dog&) = delete;
-    ~Dog()
-    {
-        std::cout << "dog deleted" << std::endl;
-    }
+    Dog& operator=(const Dog&) = delete;
+    ~Dog(){std::cout << "dog deleted" << std::endl;}
+    virtual std::string getNmae() const override { return ; }
     virtual void speak() const override
     {
         std::cout << "гав" << std::endl;
@@ -44,12 +44,12 @@ class Cat : public Animal
 {
 private:
 public:
-    Cat(const Cat&) = delete;
+    Cat(std::string some_name ) : Animal(std::move(some_name)){}
 
-    ~Cat()
-    {
-        std::cout << "cat deleted" << std::endl;
-    }
+    Cat(const Cat&) = delete;
+    Cat& operator=(const Cat&) = delete;
+
+    ~Cat(){std::cout << "cat deleted" << std::endl;}
     virtual void speak() const final
     {
         std::cout << "мяу" << std::endl;
@@ -67,18 +67,19 @@ class Robot
 {
 private:
 public:
+    virtual ~Robot() = default;
     virtual void charge() const = 0;
 };
 class RobotDog : public Robot, public Dog
 {
 private:
 public:
-    RobotDog(const RobotDog&) = delete;
+    RobotDog(std::string some_name ) : Dog(std::move(some_name)){}
 
-    ~RobotDog()
-    {
-        std::cout << "robotdog deleted" << std::endl;
-    }
+    RobotDog(const RobotDog&) = delete;
+    RobotDog& operator=(const RobotDog&) = delete;
+
+    ~RobotDog(){std::cout << "robotdog deleted" << std::endl;}
     virtual void charge() const final
     {
         std::cout << "пошел на зарядку" << std::endl;
@@ -92,13 +93,14 @@ public:
 int main()
 {
     std::vector<std::unique_ptr<Animal>> animals;
-    animals.push_back(std::make_unique<Dog>());
-    animals.push_back(std::make_unique<Cat>());
-    animals.push_back(std::make_unique<RobotDog>());
+    animals.push_back(std::make_unique<Dog>("ванек"));
+    animals.push_back(std::make_unique<Cat>("санек"));
+    animals.push_back(std::make_unique<RobotDog>("дружок"));
     for (const auto &an : animals)
     {
         an->move();
         an->speak();
+        std::cout << an->getNmae() << std::endl;
     }
 
     return 0;
