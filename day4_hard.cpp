@@ -4,7 +4,7 @@
 #include <vector>
 class Animal
 {
-private:
+protected:
     std::string name;
 
 public:
@@ -14,7 +14,7 @@ public:
     {
         std::cout << "animal deleted" << std::endl;
     }
-    virtual std::string getNmae() const = 0;
+    virtual std::string getName() const = 0;
     virtual void speak() const = 0;
     virtual void move() const = 0;
 };
@@ -25,8 +25,10 @@ public:
     Dog(std::string some_name ) : Animal(std::move(some_name)){}
     Dog(const Dog&) = delete;
     Dog& operator=(const Dog&) = delete;
-    ~Dog(){std::cout << "dog deleted" << std::endl;}
-    virtual std::string getNmae() const override { return ; }
+    ~Dog() override{std::cout << "dog deleted" << std::endl;}
+    std::string getName() const override {
+        return name;
+    }
     virtual void speak() const override
     {
         std::cout << "гав" << std::endl;
@@ -49,7 +51,10 @@ public:
     Cat(const Cat&) = delete;
     Cat& operator=(const Cat&) = delete;
 
-    ~Cat(){std::cout << "cat deleted" << std::endl;}
+    ~Cat() override{std::cout << "cat deleted" << std::endl;}
+    std::string getName() const override {
+        return name;
+    }
     virtual void speak() const final
     {
         std::cout << "мяу" << std::endl;
@@ -79,7 +84,7 @@ public:
     RobotDog(const RobotDog&) = delete;
     RobotDog& operator=(const RobotDog&) = delete;
 
-    ~RobotDog(){std::cout << "robotdog deleted" << std::endl;}
+    ~RobotDog() override {std::cout << "robotdog deleted" << std::endl;}
     virtual void charge() const final
     {
         std::cout << "пошел на зарядку" << std::endl;
@@ -100,7 +105,7 @@ int main()
     {
         an->move();
         an->speak();
-        std::cout << an->getNmae() << std::endl;
+        std::cout << an->getName() << std::endl;
     }
 
     return 0;
