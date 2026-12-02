@@ -177,7 +177,15 @@ int main()
               << std::endl;
     auto n = std::find_if(zoo.begin(), zoo.end(), [](const std::unique_ptr<Animal> &an)
                           { return an->getName() == "Гордый"; });
-    std::cout << *n << std::endl;
+    if (n != zoo.end())
+    {
+        std::cout << "Найдено животное: " << (*n)->getName()
+                  << " (" << (*n)->getSpecies() << ")" << std::endl;
+    }
+    else
+    {
+        std::cout << "Животное не найдено\n";
+    }
     for (const auto &animal : zoo)
     {
         // Лев
