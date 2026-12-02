@@ -169,7 +169,7 @@ int main()
     {
         an->info();
         an->makeSound();
-        an->getSpecies();
+        std::cout << an->getSpecies() << std::endl;
         an->eat();
     }
     std::cout << "животных старше 5 лет:  " << std::count_if(zoo.begin(), zoo.end(), [](const std::unique_ptr<Animal> &an)
