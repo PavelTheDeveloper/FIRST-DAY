@@ -48,7 +48,7 @@ private:
     std::string species = "Лев";
 
 public:
-    Lion(std::string some_name, int some_age) : Animal(std::move(some_name), std::move(age)) {}
+    Lion(std::string some_name, int some_age) : Animal(std::move(some_name), some_age) {}
     Lion(const Lion &) = delete;
     Lion &operator=(const Lion &) = delete;
     virtual ~Lion() = default;
@@ -79,7 +79,7 @@ public:
     Elephant(const Elephant &) = delete;
     Elephant &operator=(const Elephant &) = delete;
     virtual ~Elephant() = default;
-    Elephant(std::string some_name, int some_age) : Animal(std::move(some_name), std::move(age)) {}
+    Elephant(std::string some_name, int some_age) : Animal(std::move(some_name), some_age) {}
 
     virtual void makeSound() const override
     {
@@ -108,7 +108,7 @@ public:
     Penguin(const Penguin &) = delete;
     Penguin &operator=(const Penguin &) = delete;
     virtual ~Penguin() = default;
-    Penguin(std::string some_name, int some_age) : Animal(std::move(some_name), std::move(age)) {}
+    Penguin(std::string some_name, int some_age) : Animal(std::move(some_name), some_age) {}
 
     virtual void makeSound() const override
     {
@@ -137,7 +137,7 @@ public:
     Eagle(const Eagle &) = delete;
     Eagle &operator=(const Eagle &) = delete;
     virtual ~Eagle() = default;
-    Eagle(std::string some_name, int some_age) : Animal(std::move(some_name), std::move(age)) {}
+    Eagle(std::string some_name, int some_age) : Animal(std::move(some_name), some_age) {}
     virtual void makeSound() const override
     {
         std::cout << "клекот" << std::endl;
@@ -176,7 +176,8 @@ int main()
                                                              { return an->getAge() > 5; })
               << std::endl;
     auto n = std::find_if(zoo.begin(), zoo.end(), [](const std::unique_ptr<Animal> &an)
-                          { return an->getName() = "Гордый"; });
+                          { return an->getName() == "Гордый"; });
+    std::cout << *n << std::endl;
     for (const auto &animal : zoo)
     {
         // Лев
