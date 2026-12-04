@@ -4,6 +4,7 @@
 #include <chrono>
 #include <vector>
 #include <iostream>
+#include<string>
 int incorrect_counter = 0;
 int correct_counter = 0;
 std::atomic<int> atom_counter{0};
@@ -66,7 +67,9 @@ int main()
     std::cout << "_________________________________\n";
 
     std::thread f(function4);
+    std::thread f1(function4);
     f.join();
+    f1.join();
     std::cout << "race\n";
     std::cout << "incorrect_counter:\t" << incorrect_counter << std::endl;
     std::cout << "correct_countere:\t" << correct_counter << std::endl;
