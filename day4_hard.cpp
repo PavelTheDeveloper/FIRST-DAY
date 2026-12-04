@@ -83,7 +83,6 @@ public:
 
     RobotDog(const RobotDog&) = delete;
     RobotDog& operator=(const RobotDog&) = delete;
-
     ~RobotDog() override {std::cout << "robotdog deleted" << std::endl;}
     virtual void charge() const final
     {
