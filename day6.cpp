@@ -4,7 +4,6 @@
 #include <chrono>
 #include <vector>
 #include <iostream>
-#include<string>
 int incorrect_counter = 0;
 int correct_counter = 0;
 std::atomic<int> atom_counter{0};
