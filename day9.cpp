@@ -38,16 +38,16 @@ bool search(Node *node, int a)
 {
     if (node == nullptr)
         return false;
-    if (node->val = a)
+    if (node->val == a)
         return true;
 
     if (a > node->val)
     {
-        search(node->right, a);
+        return search(node->right, a);
     }
     if (a < node->val)
     {
-        search(node->left, a);
+        return search(node->left, a);
     }
 }
 void inorder(Node *node)
@@ -67,7 +67,7 @@ void dfs(int vertex, std::vector<std::vector<int>> &graph, std::vector<bool> &vi
     std::cout << vertex << " ";
     for (int near : graph[vertex])
     {
-        if (!near)
+        if (!visited[near])
         {
             dfs(near, graph, visited);
         }
@@ -77,6 +77,7 @@ void bfs(int start, std::vector<std::vector<int>> &graph, std::vector<bool> &vis
 {
     std::queue<int> que;
     que.push(start);
+    visited[start] = true;
 
     while (!que.empty())
     {
@@ -110,7 +111,7 @@ int count_ways_dyn(int n)
         return n;
 
     std::vector<int> dp(n + 1);
-    dp[0] = 0;
+    dp[0] = 1;
     dp[1] = 1;
 
     for (int i = 2; i <= n; i++)
