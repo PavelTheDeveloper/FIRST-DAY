@@ -1,5 +1,6 @@
 #include <iostream>
 #include <queue>
+#include <vector>
 #include <algorithm>
 struct Activity
 {
@@ -49,6 +50,7 @@ bool search(Node *node, int a)
     {
         return search(node->left, a);
     }
+    return false;
 }
 void inorder(Node *node)
 {
@@ -107,8 +109,7 @@ int count_ways_rec(int n)
 }
 int count_ways_dyn(int n)
 {
-    if (n <= 1)
-        return n;
+    
 
     std::vector<int> dp(n + 1);
     dp[0] = 1;
