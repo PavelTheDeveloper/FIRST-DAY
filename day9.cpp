@@ -109,8 +109,6 @@ int count_ways_rec(int n)
 }
 int count_ways_dyn(int n)
 {
-    
-
     std::vector<int> dp(n + 1);
     dp[0] = 1;
     dp[1] = 1;
